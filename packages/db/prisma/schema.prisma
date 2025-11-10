@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Vendor {
+  id           String   @id @default(uuid())
+  name         String
+  taxId        String?
+  address      String?
+  partyNumber  String?
+  createdAt    DateTime @default(now())
+  invoices     Invoice[]
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  name      String
+  address   String?
+  createdAt DateTime @default(now())
+  invoices  Invoice[]
+}
+
+model Invoice {
+  id            String     @id @default(uuid())
+  invoiceNumber String
+  invoiceDate   DateTime?
+  deliveryDate  DateTime?
+  vendor        Vendor     @relation(fields: [vendorId], references: [id])
+  vendorId      String
+  customer      Customer?  @relation(fields: [customerId], references: [id])
+  customerId    String?
+  status        String?
+  currency      String?
+  invoiceTotal  Float      @default(0)
+  subTotal      Float?
+  totalTax      Float?
+  createdAt     DateTime   @default(now())
+  lineItems     LineItem[]
+  payments      Payment[]
+  files         File[]
+  @@index([invoiceDate])
+  @@index([vendorId])
+}
+
+model LineItem {
+  id           String  @id @default(uuid())
+  invoice      Invoice @relation(fields: [invoiceId], references: [id])
+  invoiceId    String
+  srNo         Int?
+  description  String?
+  quantity     Float?
+  unitPrice    Float?
+  totalPrice   Float?
+  sachkonto    String?
+  buschluessel String?
+  vatRate      Float?
+  vatAmount    Float?
+}
+
+model Payment {
+  id             String   @id @default(uuid())
+  invoice        Invoice  @relation(fields: [invoiceId], references: [id])
+  invoiceId      String
+  dueDate        DateTime?
+  paymentTerms   String?
+  bankAccount    String?
+  bic            String?
+  netDays        Int?
+  discountedTotal Float?
+}
+
+model File {
+  id          String   @id @default(uuid())
+  invoice     Invoice? @relation(fields: [invoiceId], references: [id])
+  invoiceId   String?
+  path        String
+  fileType    String?
+  processedAt DateTime?
+}

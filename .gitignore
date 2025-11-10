@@ -1,0 +1,19 @@
+# Node & build
+node_modules
+.next
+dist
+.env
+.env.local
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+
+# Database / data files
+*.db
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

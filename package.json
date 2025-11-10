@@ -1,0 +1,15 @@
+{
+  "name": "flowbit-assignment",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev:api": "pnpm --filter api dev",
+    "dev:web": "pnpm --filter web dev",
+    "seed": "pnpm --filter db run seed",
+    "start:vanna": "python -m services.vanna.app"
+  }
+}

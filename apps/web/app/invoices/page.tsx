@@ -1,0 +1,4 @@
+'use client'
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+export default function Invoices(){ const [invoices,setInvoices]=useState<any[]>([]); useEffect(()=>{ axios.get(`${process.env.NEXT_PUBLIC_API_BASE||'http://localhost:3001'}/invoices?page=1&pageSize=50`).then(r=>setInvoices(r.data.data)).catch(console.error); },[]); return (<div className="card"><h2 style={{marginTop:0}}>Invoices</h2><table className="table"><thead><tr><th>Vendor</th><th>Date</th><th>Invoice</th><th>Amount</th></tr></thead><tbody>{invoices.map(inv=><tr key={inv.id}><td>{inv.vendor?.name||inv.vendor}</td><td>{inv.invoiceDate?new Date(inv.invoiceDate).toLocaleDateString():'—'}</td><td>{inv.invoiceNumber}</td><td>€ {inv.invoiceTotal?.toFixed?inv.invoiceTotal.toFixed(2):inv.invoiceTotal}</td></tr>)}</tbody></table></div>) }

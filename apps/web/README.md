@@ -1,0 +1,1 @@
+Next.js app placeholder. Implement pages using App Router, shadcn/ui, TailwindCSS, charts (Chart.js / Recharts).
